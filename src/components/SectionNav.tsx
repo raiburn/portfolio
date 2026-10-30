@@ -38,13 +38,13 @@ export function SectionNav() {
             <li key={id}>
               <a href={`#${id}`} className="group flex items-center py-3">
                 <span
-                  className={`mr-4 h-px transition-all motion-reduce:transition-none group-hover:w-16 group-hover:bg-slate-200 ${
-                    isActive ? "w-16 bg-slate-200" : "w-8 bg-slate-600"
+                  className={`mr-4 h-px transition-all motion-reduce:transition-none group-hover:w-16 group-hover:bg-ink ${
+                    isActive ? "w-16 bg-primary" : "w-8 bg-line"
                   }`}
                 />
                 <span
-                  className={`text-xs font-bold uppercase tracking-widest group-hover:text-slate-200 ${
-                    isActive ? "text-slate-200" : "text-slate-500"
+                  className={`text-xs font-bold uppercase tracking-widest group-hover:text-ink ${
+                    isActive ? "text-primary" : "text-ink-muted"
                   }`}
                 >
                   {label}

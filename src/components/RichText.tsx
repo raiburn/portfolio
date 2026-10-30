@@ -4,7 +4,7 @@ import { Fragment } from "react";
 export function RichText({ text }: { text: string }) {
   return text.split("**").map((part, i) =>
     i % 2 ? (
-      <span key={i} className="font-medium text-slate-200">
+      <span key={i} className="font-semibold text-ink">
         {part}
       </span>
     ) : (

@@ -1,21 +1,25 @@
 @import "tailwindcss";
-
-@theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Stylhero design system: tokens as Tailwind colors (bg-surface, text-ink, text-primary...) + component classes */
+@import "@stylhero/ui/tailwind.css";
+@import "@stylhero/ui/components.css";
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
 }
 
 body {
-  background: #0f172a; /* slate-900 */
-  color: #94a3b8; /* slate-400 */
+  background: var(--surface);
+  color: var(--ink-muted);
 }
 
 ::selection {
-  background: #5eead4; /* teal-300 */
-  color: #134e4a; /* teal-900 */
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Ask AI: 44px tap targets on phones */
+@media (max-width: 640px) {
+  .ask-suggestions .sh-chip,
+  #ask .sh-input,
+  #ask .sh-btn { height: 44px; }
 }

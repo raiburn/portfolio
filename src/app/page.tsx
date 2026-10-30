@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Badge, Link } from "@stylhero/ui";
 import { about, experience, profile, projects } from "@/data/site";
 import { AskOscar } from "@/components/AskOscar";
 import { RichText } from "@/components/RichText";
@@ -10,20 +10,18 @@ import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/componen
 function SectionHeading({ children }: { children: React.ReactNode }) {
   // Sticky label on small screens; hidden visually on large screens where the left nav takes over.
   return (
-    <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-slate-900/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
-      <h2 className="text-sm font-bold uppercase tracking-widest text-slate-200 lg:sr-only">{children}</h2>
+    <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-surface/75 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
+      <h2 className="text-sm font-bold uppercase tracking-widest text-ink lg:sr-only">{children}</h2>
     </div>
   );
 }
 
 function Tags({ items }: { items: string[] }) {
   return (
-    <ul className="mt-3 flex flex-wrap" aria-label="Technologies used">
+    <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Technologies used">
       {items.map((item) => (
-        <li key={item} className="mr-1.5 mt-2">
-          <span className="flex items-center rounded-full bg-teal-400/10 px-3 py-1 text-xs font-medium leading-5 text-teal-300">
-            {item}
-          </span>
+        <li key={item} className="mt-1">
+          <Badge tone="primary">{item}</Badge>
         </li>
       ))}
     </ul>
@@ -34,7 +32,7 @@ function Tags({ items }: { items: string[] }) {
 const cardClass =
   "group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:group-hover/list:opacity-50 lg:hover:opacity-100!";
 const cardBackdrop =
-  "absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-slate-800/50 lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg";
+  "absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-lg transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-surface-raised lg:group-hover:shadow-card lg:group-hover:ring-1 lg:group-hover:ring-line";
 
 function CardTitle({ href, children }: { href?: string; children: React.ReactNode }) {
   const inner = (
@@ -53,12 +51,12 @@ function CardTitle({ href, children }: { href?: string; children: React.ReactNod
       href={href}
       target="_blank"
       rel="noreferrer noopener"
-      className="inline-flex items-baseline font-medium leading-tight text-slate-200 hover:text-teal-300 focus-visible:text-teal-300 group-hover:text-teal-300"
+      className="inline-flex items-baseline font-semibold leading-tight text-ink hover:text-primary focus-visible:text-primary group-hover:text-primary"
     >
       {inner}
     </a>
   ) : (
-    <span className="inline-flex items-baseline font-medium leading-tight text-slate-200 group-hover:text-teal-300">
+    <span className="inline-flex items-baseline font-semibold leading-tight text-ink group-hover:text-primary">
       {inner}
     </span>
   );
@@ -78,7 +76,7 @@ export default function Home() {
       <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-12 font-sans leading-relaxed md:px-12 md:py-20 lg:px-24 lg:py-0">
         <a
           href="#content"
-          className="absolute left-0 top-0 block -translate-x-full rounded bg-teal-300 px-4 py-3 text-sm font-bold uppercase tracking-widest text-slate-900 focus-visible:translate-x-0"
+          className="absolute left-0 top-0 block -translate-x-full rounded-md bg-primary px-4 py-3 text-sm font-bold uppercase tracking-widest text-on-primary focus-visible:translate-x-0"
         >
           Skip to content
         </a>
@@ -93,14 +91,15 @@ export default function Home() {
                 width={80}
                 height={80}
                 priority
-                className="mb-6 size-20 rounded-full border-2 border-slate-700 object-cover"
+                className="mb-6 size-20 rounded-full border-2 border-line object-cover"
               />
-              <h1 className="text-4xl font-bold tracking-tight text-slate-200 sm:text-5xl">
-                <a href="#top">{profile.name}</a>
+              <h1 className="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
+                <a href="#top">
+                  {profile.name}
+                  <span className="text-sky">.</span>
+                </a>
               </h1>
-              <h2 className="mt-3 text-lg font-medium tracking-tight text-slate-200 sm:text-xl">
-                {profile.role}
-              </h2>
+              <h2 className="mt-3 text-lg font-semibold tracking-tight text-ink sm:text-xl">{profile.role}</h2>
               <p className="mt-4 max-w-xs leading-normal">{profile.tagline}</p>
               <SectionNav />
             </div>
@@ -114,7 +113,7 @@ export default function Home() {
                     rel="noreferrer noopener"
                     aria-label={`${label} (opens in a new tab)`}
                     title={label}
-                    className="-m-2.5 block p-2.5 hover:text-slate-200"
+                    className="-m-2.5 block rounded-md p-2.5 hover:text-ink"
                   >
                     <span className="sr-only">{label}</span>
                     <Icon className="size-6" />
@@ -150,7 +149,7 @@ export default function Home() {
                     <div className={cardClass}>
                       <div className={cardBackdrop} />
                       <header
-                        className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500 sm:col-span-2"
+                        className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-ink-muted sm:col-span-2"
                         aria-label={role.period}
                       >
                         {role.period}
@@ -162,7 +161,7 @@ export default function Home() {
                           </CardTitle>
                         </h3>
                         {role.clients && (
-                          <p className="mt-1 text-sm text-slate-500">
+                          <p className="mt-1 text-sm">
                             Clients:{" "}
                             {role.clients.map((c, i) => (
                               <span key={c.name}>
@@ -172,7 +171,7 @@ export default function Home() {
                                     href={c.href}
                                     target="_blank"
                                     rel="noreferrer noopener"
-                                    className="relative z-20 text-slate-400 hover:text-teal-300 focus-visible:text-teal-300"
+                                    className="relative z-20 text-ink hover:text-primary focus-visible:text-primary"
                                   >
                                     {c.name}
                                   </a>
@@ -199,9 +198,9 @@ export default function Home() {
                   href={links.resume}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="group inline-flex items-baseline font-semibold leading-tight text-slate-200"
+                  className="group inline-flex items-baseline font-semibold leading-tight text-ink"
                 >
-                  <span className="border-b border-transparent pb-px transition group-hover:border-teal-300 motion-reduce:transition-none">
+                  <span className="border-b border-transparent pb-px transition group-hover:border-primary motion-reduce:transition-none">
                     View Full Résumé
                   </span>
                   <ArrowUpRightIcon className="ml-1 inline-block size-4 shrink-0 translate-y-px transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 motion-reduce:transition-none" />
@@ -220,17 +219,14 @@ export default function Home() {
                         <h3>
                           <CardTitle href={project.href}>{project.name}</CardTitle>
                           {project.status && (
-                            <span className="ml-2 align-middle text-xs font-medium text-slate-500">
-                              · {project.status}
-                            </span>
+                            <Badge tone="accent" className="ml-2 align-middle">
+                              {project.status}
+                            </Badge>
                           )}
                         </h3>
                         <p className="mt-2 text-sm leading-normal">{project.description}</p>
                         {project.caseStudy && (
-                          <Link
-                            href={`/projects/${project.caseStudy}`}
-                            className="relative z-20 mt-2 inline-flex items-center text-sm font-medium text-teal-300 hover:text-teal-200"
-                          >
+                          <Link href={`/projects/${project.caseStudy}`} className="relative z-20 mt-2 inline-flex items-center text-sm">
                             Read the case study <span className="ml-1">→</span>
                           </Link>
                         )}
@@ -242,7 +238,7 @@ export default function Home() {
                           alt=""
                           width={200}
                           height={88}
-                          className="z-10 rounded border-2 border-slate-200/10 transition group-hover:border-slate-200/30 sm:order-1 sm:col-span-2 sm:translate-y-1"
+                          className="z-10 rounded-md border-2 border-line transition group-hover:border-primary/40 sm:order-1 sm:col-span-2 sm:translate-y-1"
                         />
                       )}
                     </div>
@@ -251,14 +247,14 @@ export default function Home() {
               </ul>
             </section>
 
-            <footer className="max-w-md pb-16 text-sm text-slate-500 sm:pb-0">
+            <footer className="max-w-md pb-16 text-sm sm:pb-0">
               <p>
-                Built with Next.js and Tailwind CSS, deployed on Vercel. Layout inspired by{" "}
+                Built with Next.js, Tailwind CSS and my own design system, Stylhero. Deployed on Vercel. Layout inspired by{" "}
                 <a
                   href="https://brittanychiang.com"
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="font-medium text-slate-400 hover:text-teal-300"
+                  className="font-semibold text-ink hover:text-primary"
                 >
                   Brittany Chiang
                 </a>

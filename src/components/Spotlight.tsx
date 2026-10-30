@@ -22,7 +22,7 @@ export function Spotlight() {
       className="pointer-events-none fixed inset-0 z-30 hidden transition duration-300 lg:block"
       style={{
         background:
-          "radial-gradient(600px at var(--x, -999px) var(--y, -999px), rgba(29, 78, 216, 0.15), transparent 80%)",
+          "radial-gradient(600px at var(--x, -999px) var(--y, -999px), rgb(59 163 230 / 0.12), transparent 80%)",
       }}
     />
   );
