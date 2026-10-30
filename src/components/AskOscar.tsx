@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Alert, Button, Card, Chip, Input } from "@stylhero/ui";
+import { Alert, Box, Button, Card, Chip, Input, Link, Spinner, Stack, Text } from "@stylhero/ui";
 import { RichText } from "@/components/RichText";
 
 type Message = { role: "user" | "assistant"; content: string };
@@ -36,9 +36,7 @@ export function AskOscar({ email }: { email: string }) {
     return (
       <Alert tone="info" title="The AI assistant is offline right now.">
         Have a question? Email me at{" "}
-        <a href={`mailto:${email}`} className="sh-link">
-          {email}
-        </a>{" "}
+        <Link href={`mailto:${email}`}>{email}</Link>{" "}
         or check out my résumé below.
       </Alert>
     );
@@ -90,42 +88,42 @@ export function AskOscar({ email }: { email: string }) {
     <Card variant="outlined">
       {messages.length === 0 ? (
         <div>
-          <p className="text-sm">
+          <Text variant="small" tone="muted">
             Ask an AI assistant about my experience, skills and projects. It only answers questions about my
             professional background.
-          </p>
-          <ul className="ask-suggestions mt-4 flex flex-wrap gap-2">
+          </Text>
+          <Stack as="ul" direction="row" wrap gap={2} className="ask-suggestions mt-4">
             {suggestions.map((s) => (
               <li key={s}>
                 <Chip onClick={() => send(s)}>{s}</Chip>
               </li>
             ))}
-          </ul>
+          </Stack>
         </div>
       ) : (
         <div ref={listRef} className="max-h-96 space-y-4 overflow-y-auto pr-1" aria-live="polite">
-          {messages.map((m, i) => (
-            <div key={i} className={m.role === "user" ? "flex justify-end" : ""}>
-              <p
-                className={`whitespace-pre-wrap text-sm leading-relaxed ${
-                  m.role === "user"
-                    ? "max-w-[85%] rounded-lg rounded-br-sm bg-primary-soft px-3.5 py-2 text-ink"
-                    : "text-ink-muted"
-                }`}
-              >
-                {!m.content ? (
-                  <span className="inline-flex items-center gap-2 text-ink-muted">
-                    <span className="sh-spinner sh-spinner--sm" aria-hidden="true" />
-                    Thinking…
-                  </span>
-                ) : m.role === "assistant" ? (
-                  <RichText text={m.content} />
-                ) : (
-                  m.content
-                )}
-              </p>
-            </div>
-          ))}
+          {messages.map((m, i) =>
+            m.role === "user" ? (
+              <div key={i} className="flex justify-end">
+                <Box bg="primary-soft" radius="lg" px={3} py={2} className="max-w-[85%]">
+                  <Text variant="small" className="whitespace-pre-wrap">
+                    {m.content}
+                  </Text>
+                </Box>
+              </div>
+            ) : !m.content ? (
+              <Stack key={i} direction="row" align="center" gap={2}>
+                <Spinner size="sm" label="Thinking" />
+                <Text variant="small" tone="muted">
+                  Thinking…
+                </Text>
+              </Stack>
+            ) : (
+              <Text key={i} variant="small" tone="muted" className="whitespace-pre-wrap">
+                <RichText text={m.content} />
+              </Text>
+            ),
+          )}
         </div>
       )}
 
@@ -150,7 +148,9 @@ export function AskOscar({ email }: { email: string }) {
           Ask
         </Button>
       </form>
-      <p className="text-xs">AI answers can be imperfect. My résumé has the definitive details.</p>
+      <Text variant="small" tone="muted">
+        AI answers can be imperfect. My résumé has the definitive details.
+      </Text>
     </Card>
   );
 }

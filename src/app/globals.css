@@ -1,5 +1,5 @@
 @import "tailwindcss";
-/* Stylhero design system: tokens as Tailwind colors (bg-surface, text-ink, text-primary...) + component classes */
+/* Stylhero design system: tokens as Tailwind colors + component classes (in the "components" layer, so utilities can adjust layout) */
 @import "@stylhero/ui/tailwind.css";
 @import "@stylhero/ui/components.css";
 
