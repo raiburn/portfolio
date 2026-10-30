@@ -223,9 +223,9 @@ export default function Home() {
                         {project.description}
                       </Text>
                       {project.caseStudy && (
-                        <Link href={`/projects/${project.caseStudy}`} className="mt-2 inline-block text-sm">
-                          Read the case study →
-                        </Link>
+                        <Text variant="small" className="mt-2">
+                          <Link href={`/projects/${project.caseStudy}`}>Read the case study →</Link>
+                        </Text>
                       )}
                       <Tags items={project.stack} />
                     </Entry>
