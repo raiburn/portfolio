@@ -97,7 +97,7 @@ export const projects: Project[] = [
   {
     name: "Stylhero",
     description:
-      "My open-source design system for React, Next.js and React Native, published on npm. 92 accessible components driven by one tokens file, with contrast checked on every build and 84 behavior tests in a real browser.",
+      "My open-source design system for React, Next.js and React Native, published on npm. 93 accessible web components and 31 for React Native, driven by one tokens file, with contrast checked on every build and 110 behavior and accessibility checks in a real browser.",
     stack: ["React", "TypeScript", "React Native", "Tailwind CSS"],
     href: "https://raiburn.github.io/stylhero/",
     image: "/projects/stylhero.jpg",
