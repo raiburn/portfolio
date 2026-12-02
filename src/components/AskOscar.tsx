@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Alert, Box, Button, Card, Chip, Input, Link, Spinner, Stack, Text } from "@stylhero/ui";
 import { RichText } from "@/components/RichText";
 
 type Message = { role: "user" | "assistant"; content: string };
@@ -33,16 +34,11 @@ export function AskOscar({ email }: { email: string }) {
 
   if (!enabled) {
     return (
-      <div className="rounded-lg border border-slate-800 bg-slate-800/30 p-4 text-sm sm:p-5">
-        <p>The AI assistant is offline right now.</p>
-        <p className="mt-2">
-          Have a question? Email me at{" "}
-          <a href={`mailto:${email}`} className="font-medium text-teal-300 hover:underline">
-            {email}
-          </a>{" "}
-          or check out my résumé below.
-        </p>
-      </div>
+      <Alert tone="info" title="The AI assistant is offline right now.">
+        Have a question? Email me at{" "}
+        <Link href={`mailto:${email}`}>{email}</Link>{" "}
+        or check out my résumé below.
+      </Alert>
     );
   }
 
@@ -89,48 +85,45 @@ export function AskOscar({ email }: { email: string }) {
   }
 
   return (
-    <div className="rounded-lg border border-slate-800 bg-slate-800/30 p-4 sm:p-5">
+    <Card variant="outlined">
       {messages.length === 0 ? (
         <div>
-          <p className="text-sm">
+          <Text variant="small" tone="muted">
             Ask an AI assistant about my experience, skills and projects. It only answers questions about my
             professional background.
-          </p>
-          <ul className="mt-4 flex flex-wrap gap-2">
+          </Text>
+          <Stack as="ul" direction="row" wrap gap={2} className="ask-suggestions mt-4">
             {suggestions.map((s) => (
               <li key={s}>
-                <button
-                  type="button"
-                  onClick={() => send(s)}
-                  className="rounded-full border border-slate-700 px-3 py-2 text-xs text-slate-300 sm:py-1 transition hover:border-teal-300 hover:text-teal-300"
-                >
-                  {s}
-                </button>
+                <Chip onClick={() => send(s)}>{s}</Chip>
               </li>
             ))}
-          </ul>
+          </Stack>
         </div>
       ) : (
         <div ref={listRef} className="max-h-96 space-y-4 overflow-y-auto pr-1" aria-live="polite">
-          {messages.map((m, i) => (
-            <div key={i} className={m.role === "user" ? "flex justify-end" : ""}>
-              <p
-                className={`whitespace-pre-wrap text-sm leading-relaxed ${
-                  m.role === "user"
-                    ? "max-w-[85%] rounded-2xl rounded-br-sm bg-teal-400/10 px-3.5 py-2 text-teal-200"
-                    : "text-slate-300"
-                }`}
-              >
-                {!m.content ? (
-                  <span className="animate-pulse text-slate-500">Thinking…</span>
-                ) : m.role === "assistant" ? (
-                  <RichText text={m.content} />
-                ) : (
-                  m.content
-                )}
-              </p>
-            </div>
-          ))}
+          {messages.map((m, i) =>
+            m.role === "user" ? (
+              <div key={i} className="flex justify-end">
+                <Box bg="primary-soft" radius="lg" px={3} py={2} className="max-w-[85%]">
+                  <Text variant="small" className="whitespace-pre-wrap">
+                    {m.content}
+                  </Text>
+                </Box>
+              </div>
+            ) : !m.content ? (
+              <Stack key={i} direction="row" align="center" gap={2}>
+                <Spinner size="sm" label="Thinking" />
+                <Text variant="small" tone="muted">
+                  Thinking…
+                </Text>
+              </Stack>
+            ) : (
+              <Text key={i} variant="small" tone="muted" className="whitespace-pre-wrap">
+                <RichText text={m.content} />
+              </Text>
+            ),
+          )}
         </div>
       )}
 
@@ -139,29 +132,25 @@ export function AskOscar({ email }: { email: string }) {
           e.preventDefault();
           send(input);
         }}
-        className="mt-4 flex gap-2"
+        className="mt-2 flex items-end gap-2"
       >
-        <label htmlFor="ask-input" className="sr-only">
-          Ask about Oscar
-        </label>
-        <input
+        <Input
           id="ask-input"
+          aria-label="Ask about Oscar"
+          className="min-w-0 flex-1"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           maxLength={MAX_CHARS}
           placeholder="Ask a question…"
           autoComplete="off"
-          className="min-w-0 flex-1 rounded-md border border-slate-700 bg-slate-900/60 px-3 py-2 text-base text-slate-200 placeholder:text-slate-500 sm:text-sm focus:border-teal-300 focus:outline-none"
         />
-        <button
-          type="submit"
-          disabled={loading || !input.trim()}
-          className="rounded-md bg-teal-400/10 px-4 py-2 text-sm font-medium text-teal-300 transition hover:bg-teal-400/20 disabled:opacity-40"
-        >
+        <Button type="submit" loading={loading} disabled={!input.trim()}>
           Ask
-        </button>
+        </Button>
       </form>
-      <p className="mt-2 text-xs text-slate-500">AI answers can be imperfect. My résumé has the definitive details.</p>
-    </div>
+      <Text variant="small" tone="muted">
+        AI answers can be imperfect. My résumé has the definitive details.
+      </Text>
+    </Card>
   );
 }

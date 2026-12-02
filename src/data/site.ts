@@ -95,6 +95,15 @@ export const projects: Project[] = [
     caseStudy: "buildmyrig",
   },
   {
+    name: "Stylhero",
+    description:
+      "My open-source design system for React, Next.js and React Native, published on npm. 93 accessible web components and 31 for React Native, driven by one tokens file, with contrast checked on every build and 110 behavior and accessibility checks in a real browser.",
+    stack: ["React", "TypeScript", "React Native", "Tailwind CSS"],
+    href: "https://raiburn.github.io/stylhero/",
+    image: "/projects/stylhero.jpg",
+    caseStudy: "stylhero",
+  },
+  {
     name: "ECommerce ChatBot",
     description:
       "A RAG shopping assistant: catalog products are embedded into Supabase pgvector, each question is matched by similarity, and answers stream back grounded in what's actually for sale.",

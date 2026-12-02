@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Providers } from "@/components/Providers";
 import { profile, siteUrl } from "@/data/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Stylhero fonts: its tokens pick these up through --next-font-sans / --next-font-mono.
+const sans = Plus_Jakarta_Sans({
+  variable: "--next-font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const mono = JetBrains_Mono({
+  variable: "--next-font-mono",
   subsets: ["latin"],
 });
 
@@ -38,9 +41,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
-        {children}
+    <html lang="en" data-theme="dark" className={`${sans.variable} ${mono.variable}`}>
+      <body className="font-sans antialiased">
+        <Providers>{children}</Providers>
         <Analytics />
       </body>
     </html>

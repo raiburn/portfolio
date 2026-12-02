@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Only ship the Stylhero components a page actually uses.
+  experimental: { optimizePackageImports: ["@stylhero/ui"] },
 };
 
 export default nextConfig;
