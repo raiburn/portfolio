@@ -224,7 +224,7 @@ export const caseStudies: CaseStudy[] = [
     stats: [
       { value: "93", label: "React components, from buttons to date pickers, DataGrid and charts, each with a docs page" },
       { value: "110", label: "behavior and accessibility checks in a real browser, run against React 18 and 19" },
-      { value: "31", label: "React Native components for the mobile package, with 128 tests" },
+      { value: "31", label: "React Native components for the mobile package, each with a docs page, and 161 tests" },
       { value: "18", label: "color pairs contrast-checked in both themes on every build" },
     ],
     sections: [
@@ -254,7 +254,7 @@ export const caseStudies: CaseStudy[] = [
           "Contrast isn't left to review. The token build checks **18 foreground and background pairs in both themes**: text must reach 4.5:1, and the borders that identify a control (text inputs, selects, slider tracks) must reach 3:1. If a color change breaks either rule, the build stops and names the pair, so it can't reach a release.",
           "Behavior is tested in a real browser. The playground renders every component on one page, and **110 Puppeteer checks** drive it in headless Chrome: keyboard navigation in menus, tabs, the tree view and the date pickers, focus returning to the control that opened a menu or picker, combobox filtering, DataGrid sorting, search and selection, chart tooltips and table views, and no horizontal scroll at phone width. GitHub Actions runs them on every pull request against **both React 18 and React 19**, along with **axe** on every component in light and dark mode and on all 93 docs pages.",
           "Layouts use logical CSS properties, so the components **mirror for right-to-left languages** like Arabic and Hebrew, arrows and sliding motion included.",
-          "The React Native package builds the same rules in: every pressable is at least **44×44pt**, text follows the user's font size setting, motion is skipped under Reduce Motion, and controls tell screen readers their role, state and position (\"tab, 2 of 4\"). A date picker reads every day with its full date, and a slider can be changed by swiping up and down. It has 128 tests of its own.",
+          "The React Native package builds the same rules in: every pressable is at least **44×44pt**, text follows the user's font size setting, motion is skipped under Reduce Motion, and controls tell screen readers their role, state and position (\"tab, 2 of 4\"). A date picker reads every day with its full date, and a slider can be changed by swiping up and down. It has 161 tests of its own, including one that renders every docs example.",
         ],
         image: {
           src: "/projects/stylhero/demo-dark.jpg",
@@ -294,7 +294,7 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "What I'd do differently",
         paragraphs: [
-          "The web package has a docs page per component, generated from its TypeScript types; the React Native package only has a README. It needs the same treatment.",
+          "Both packages have a docs page per component, generated from their TypeScript types, but the React Native pages show examples as code, since the components render natively. A live phone preview on each page (Expo Snack or react-native-web) would make them as easy to try as the web ones.",
           "Screenshot comparison and axe only run on the web package. The native tests check roles, labels and states, but not how VoiceOver and TalkBack actually read them, which needs regular passes on real phones.",
         ],
       },
